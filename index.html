@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triqui - Tres en Línea Avanzado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=5">
+</head>
+
+<body>
+    <div class="app-background"></div>
+
+    <!-- Modal de Instrucciones -->
+    <div id="instructions-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2 class="modal-title">Cómo Jugar</h2>
+            <p class="modal-text">Coloca piezas por turnos en el tablero. Alinea tres de tu color para sumar puntos. Al
+                llenar el tablero, gana el que tenga mayor puntuación.</p>
+            <button id="close-modal-btn" class="modal-btn">¡Entendido!</button>
+        </div>
+    </div>
+
+    <div class="game-layout">
+        <!-- Left Panel: Player 1 -->
+        <div class="side-panel left" id="p1-panel">
+            <div class="shield-container red">
+                <div class="shield-bg"></div>
+                <div class="player-label">JUGADOR 1</div>
+                <div class="score" id="score-p1">0</div>
+            </div>
+            <div class="turn-indicator p1-turn" id="p1-indicator">
+                <span>TU TURNO</span>
+            </div>
+        </div>
+
+        <!-- Center Panel: Board -->
+        <main class="board-container">
+            <svg id="board-svg" viewBox="0 0 600 680" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <pattern id="wood-pattern" patternUnits="userSpaceOnUse" width="200" height="200">
+                        <image href="assets/tex_wood.png" x="0" y="0" width="200" height="200"
+                            preserveAspectRatio="none" />
+                    </pattern>
+                    <!-- Filters for glowing gems -->
+                    <filter id="glow-red" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                        <feMerge>
+                            <feMergeNode in="coloredBlur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Board Background/Frame could go here -->
+
+                <!-- Lines Layer -->
+                <g id="lines-layer"></g>
+
+                <!-- Interaction/Nodes Layer -->
+                <g id="nodes-layer"></g>
+            </svg>
+
+            <div class="vs-badge">
+                <span>VS</span>
+            </div>
+        </main>
+
+        <!-- Right Panel: Player 2 -->
+        <div class="side-panel right" id="p2-panel">
+            <div class="shield-container blue">
+                <div class="shield-bg"></div>
+                <div class="player-label">JUGADOR 2</div>
+                <div class="score" id="score-p2">0</div>
+            </div>
+            <div class="turn-indicator p2-turn hidden" id="p2-indicator">
+                <span>TU TURNO</span>
+            </div>
+
+            <button id="restart-btn" class="wood-btn" title="Reiniciar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 1 1-2.2-6.1L21 6"></path>
+                    <path d="M21 2v4h-4"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+
+
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
